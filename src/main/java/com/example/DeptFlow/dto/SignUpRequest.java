@@ -1,28 +1,31 @@
 package com.example.DeptFlow.dto;
 
+import com.fasterxml.jackson.annotation.JsonAlias;
+
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
 
-
-@Getter 
-@Setter 
+@Getter
+@Setter
 public class SignUpRequest {
 
-    @NotBlank (message = "Name is Required")
-    String name;
+    @NotBlank(message = "Name is required")
+    private String name;
 
-    @NotBlank (message = "UserName is Required")
+    @NotBlank(message = "Username is required")
     @Size(min = 3, max = 20, message = "Username must be 3-20 characters")
-    String userName;
+    @JsonAlias("username")
+    private String userName;
 
-    @NotBlank (message = "email is required")
+    @NotBlank(message = "Email is required")
     @Email(message = "Enter a valid email")
-    String email;
+    private String email;
 
-    @NotBlank (message = "password is required")
+    @NotBlank(message = "Password is required")
     @Size(min = 8, message = "Password must be at least 8 characters")
-    String passWord;
+    @JsonAlias("password")
+    private String passWord;
 }
