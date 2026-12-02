@@ -16,13 +16,14 @@ public class EmployeeService {
     private EmployeeRepository employeeRepository;
     private DepartmentRepository departmentRepository;
 
-
-    public EmployeeService(EmployeeRepository employeeRepository, DepartmentRepository departmentRepository ) {
+    public EmployeeService(EmployeeRepository employeeRepository, DepartmentRepository departmentRepository) {
         this.departmentRepository = departmentRepository;
         this.employeeRepository = employeeRepository;
     }
 
     public Employee saveEmployee(Employee employee) {
+        employee.setDate_of_joining(LocalDateTime.now());
+        employee.setStatus("ACTIVE");
         return employeeRepository.save(employee);
     }
 
@@ -45,7 +46,7 @@ public class EmployeeService {
         if (existing.isEmpty()) {
             return null;
         }
-        
+
         Employee newEmployee = existing.get();
         newEmployee.setFirstName(employee.getFirstName());
         newEmployee.setLastName(employee.getLastName());
@@ -55,19 +56,19 @@ public class EmployeeService {
         newEmployee.setStatus(employee.getStatus());
         newEmployee.setDeactivated_at(employee.getDeactivated_at());
         newEmployee.setDate_of_joining(employee.getDate_of_joining());
-        if(employee.getDepartment() != null) {
-           Long deptId = employee.getDepartment().getId();
-           Department department = departmentRepository.findById(deptId).orElse(null);
-           if(department == null)return null;
-           newEmployee.setDepartment(department);
+        if (employee.getDepartment() != null) {
+            Long deptId = employee.getDepartment().getId();
+            Department department = departmentRepository.findById(deptId).orElse(null);
+            if (department == null)
+                return null;
+            newEmployee.setDepartment(department);
         }
         return employeeRepository.save(newEmployee);
     }
 
-
-    public Employee deactivateEmployeeById(Long id){
+    public Employee deactivateEmployeeById(Long id) {
         Optional<Employee> emp = employeeRepository.findById(id);
-        if(emp.isEmpty()){
+        if (emp.isEmpty()) {
             return null;
         }
         Employee newEmp = emp.get();
@@ -76,21 +77,18 @@ public class EmployeeService {
         return employeeRepository.save(newEmp);
     }
 
-
     public void saveAll(List<Employee> employees) {
         employeeRepository.saveAll(employees);
     }
-
 
     public Boolean validEmail(String email) {
         return employeeRepository.existsByEmail(email);
     }
 
-
     public Boolean validPhoneNumber(String phone) {
         List<Employee> employees = employeeRepository.findAll();
-        for(Employee emp : employees){
-            if(emp.getPhone().equals(phone)){
+        for (Employee emp : employees) {
+            if (emp.getPhone().equals(phone)) {
                 return true;
             }
         }

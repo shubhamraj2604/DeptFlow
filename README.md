@@ -1,4 +1,4 @@
-﻿# DeptFlow
+# DeptFlow
 
 A Spring Boot REST API for managing departments and employees with asynchronous CSV bulk-import powered by RabbitMQ.
 
@@ -66,8 +66,8 @@ Update credentials in `application.properties` if they differ from the defaults:
 
 ```properties
 spring.datasource.url=jdbc:postgresql://localhost:5432/deptflow
-spring.datasource.username=your_username
-spring.datasource.password=your_password
+spring.datasource.username=postgres
+spring.datasource.password=${DB_PASSWORD}
 ```
 
 ### 2. Start RabbitMQ
